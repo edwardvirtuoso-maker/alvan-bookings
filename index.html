@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="gZtNDuqDcBmHdimJm3GEE3PL3ZzRm4nnn9fv0pJuI6s" />
+<title>ALVAN | PIANO BOOKINGS & RESERVATIONS</title>
+<link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlMNQIwZVmf8KI1qvbVRX9KeHPm9aDTyfnVBiB3piFsQ&s=10">
+
+<style>
+:root {
+  --bg:#08090c;
+  --line:#303641;
+  --silver:#dce1ea;
+  --muted:#9ba3b1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 50% -10%,#292f3b,#11141a 42%,#08090c 78%);
+  color:#f5f6f8;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:23px 7%;display:flex;justify-content:space-between;
+  align-items:center;gap:18px;flex-wrap:wrap;
+  border-bottom:1px solid #ffffff18;background:#090b10;
+}
+header h2{font:600 clamp(17px,2.5vw,25px) Georgia,serif;letter-spacing:2px;margin:0}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#aeb5c2;text-decoration:none;font-size:10px;letter-spacing:1.5px}
+nav a:hover{color:white}
+
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;min-height:490px;
+  padding:78px 7% 62px;background:#090b10;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hero-slideshow{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#08090c}
+.hero-slideshow:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(5,7,11,.91),rgba(5,7,11,.48) 55%,rgba(5,7,11,.72)),
+  linear-gradient(0deg,rgba(5,7,11,.8),transparent 55%);z-index:2;
+}
+.hero-slide{
+  position:absolute;inset:0;background-position:center;background-size:cover;
+  opacity:0;transform:scale(1.04);
+  transition:opacity 1.6s ease,transform 7s ease;filter:saturate(.78);
+}
+.hero-slide.active{opacity:1;transform:scale(1)}
+.hero>*:not(.hero-slideshow){position:relative;z-index:3}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#d8deea;text-shadow:0 2px 10px #000}
+.hero h1{font:400 clamp(39px,6vw,70px)/1.1 Georgia,serif;max-width:900px;margin:18px 0;text-shadow:0 3px 22px #000}
+.hero p{color:#e0e3e9;line-height:1.9;max-width:660px;font-size:14px;text-shadow:0 2px 12px #000}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{
+  display:inline-block;text-decoration:none;background:#dce1ea;color:#11141a;
+  border:1px solid #dce1ea;border-radius:6px;padding:13px 18px;
+  font-size:10px;font-weight:bold;letter-spacing:1px;cursor:pointer;
+}
+.btn.secondary{background:#11151dcc;color:#e1e5ed;border-color:#aeb8c955}
+.btn:hover{background:white;color:#111}
+main{padding:54px 7% 70px;max-width:1500px;margin:auto}
+.section-intro{text-align:center;max-width:780px;margin:0 auto 32px}
+.kicker{font-size:10px;letter-spacing:4px;color:#aeb8c9}
+.section-intro h2{font:400 clamp(29px,4vw,43px) Georgia,serif;margin:14px 0;color:#f5f6f8}
+.section-intro p{font-size:13px;line-height:1.8;color:#a0a7b3}
+
+.packages{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;max-width:1150px;margin:0 auto 55px;
+}
+.card{
+  background:linear-gradient(145deg,#191d26,#11141a);
+  border:1px solid #ffffff20;border-radius:12px;padding:25px;transition:.2s;
+}
+.card:hover{transform:translateY(-3px);border-color:#929daf88}
+.tier{font-size:10px;letter-spacing:2px;color:#a9b4c5}
+.card h3{font:25px Georgia,serif;font-weight:400;margin:12px 0}
+.price{font:25px Georgia,serif;color:#e2e6ed;margin:15px 0}
+.card p{font-size:12px;line-height:1.8;color:#aeb5c2}
+.card .btn{margin-top:12px}
+.package-image{
+  width:100%;height:205px;object-fit:cover;border-radius:8px;
+  margin:13px 0;border:1px solid #ffffff25;background:#08090c;
+}
+.package-subheading{font-size:10px;letter-spacing:2px;color:#dce1ea;margin-top:16px}
+.package-details{color:#c4ccd8;font-size:12px;line-height:1.8;padding-left:18px;margin:9px 0}
+.package-details li{margin-bottom:4px}
+.duration{
+  display:inline-block;padding:8px 11px;background:#ffffff0c;
+  border:1px solid #ffffff20;border-radius:5px;color:#dce1ea;font-size:11px;margin:5px 0;
+}
+.piece-section{max-width:1150px;margin:0 auto 55px}
+.piece-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px}
+.piece-option{
+  display:flex;align-items:center;gap:9px;background:#151922;
+  border:1px solid #303641;border-radius:7px;padding:11px;
+  color:#c3cad5;font-size:12px;min-width:0;cursor:pointer;
+}
+.piece-option:hover{border-color:#929daf88;color:white}
+.piece-option input{accent-color:#dce1ea;flex:0 0 auto}
+.piece-option .piece-name{flex:1}
+.piece-option input:disabled{cursor:not-allowed}
+.piece-option:has(input:disabled){opacity:.45;cursor:not-allowed}
+
+.booking-panel{
+  max-width:1150px;margin:auto;display:grid;
+  grid-template-columns:1.2fr .8fr;gap:16px;align-items:start;
+}
+.booking-form,.summary{
+  background:linear-gradient(145deg,#191d26,#11141a);
+  border:1px solid #ffffff20;border-radius:12px;padding:24px;
+}
+.booking-form h3,.summary h3{font:23px Georgia,serif;font-weight:400;margin:0 0 20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;color:#aeb5c2;letter-spacing:.5px}
+.field input,.field select,.field textarea{
+  width:100%;padding:12px;border-radius:7px;border:1px solid #39404d;
+  background:#151922;color:#f5f6f8;outline:none;font:13px Arial,sans-serif;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#b9c3d2}
+.field textarea{min-height:90px;resize:vertical}
+.payment-section{
+  grid-column:1/-1;margin:13px 0 8px;padding:19px;
+  border:1px solid #39404d;border-radius:10px;background:#11151d;
+}
+.payment-heading{margin-bottom:7px;font:22px Georgia,serif}
+.payment-description{color:#929baa;font-size:11px;line-height:1.7;margin:0 0 17px}
+.payment-label{color:#aeb8c9;font-size:9px;letter-spacing:2px;margin:17px 0 10px}
+.payment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.payment-option{
+  position:relative;display:flex;align-items:center;gap:12px;
+  min-height:76px;padding:12px;background:#191e28;
+  border:1px solid #39404d;border-radius:9px;cursor:pointer;transition:.2s;
+}
+.payment-option:hover{border-color:#aab5c5;background:#202633}
+.payment-option:has(input:checked){border-color:#dce1ea;background:#272e3a;box-shadow:0 0 0 1px #dce1ea30}
+.payment-option input{accent-color:#dce1ea;flex:0 0 auto}
+.provider-logo{
+  width:43px;height:43px;flex:0 0 43px;display:flex;
+  align-items:center;justify-content:center;border-radius:9px;
+  font-weight:900;font-size:17px;letter-spacing:-1px;
+}
+.logo-mpesa{background:#e9f2e9;color:#e3212b;border:2px solid #e3212b;font-style:italic}
+.logo-mixx{background:linear-gradient(135deg,#6d42a6,#e13c94);color:white;font-size:15px}
+.logo-airtel{background:#fff;color:#e3232b;font-size:21px;border:2px solid #e3232b;border-radius:50%}
+.logo-halo{background:#e9f6ed;color:#168b4c;border:2px solid #168b4c;border-radius:50%;font-size:21px}
+.logo-bank{background:#e0e5ed;color:#18202c;font-size:23px}
+.provider-name{display:block;color:#f5f6f8;font-size:12px;font-weight:bold}
+.provider-subtitle{display:block;color:#929baa;font-size:10px;margin-top:5px}
+.payment-placeholder{
+  margin-top:15px;padding:15px;border-radius:7px;
+  background:#ffffff08;border:1px dashed #596474;
+  color:#aeb8c9;font-size:11px;line-height:1.8;
+}
+.payment-number{display:block;font-size:25px;font-weight:bold;color:#fff;letter-spacing:2px;margin:7px 0}
+.payment-warning{color:#e5c98a;font-size:10px;line-height:1.7;margin:12px 0 0}
+.addons{
+  grid-column:1/-1;margin:13px 0 8px;padding:19px;
+  border:1px solid #39404d;border-radius:10px;background:#11151d;
+}
+.addon-option{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:13px 10px;margin-top:8px;background:#191e28;
+  border:1px solid #39404d;border-radius:8px;
+  color:#c3cad5;font-size:12px;cursor:pointer;
+}
+.addon-option input{accent-color:#dce1ea}
+.addon-option strong{color:#f5f6f8;white-space:nowrap}
+.summary-row{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:13px 0;border-bottom:1px solid #ffffff16;color:#aeb5c2;font-size:12px;
+}
+.summary-row strong{color:#f5f6f8;text-align:right}
+.total{display:flex;justify-content:space-between;gap:12px;margin-top:20px;font-size:12px;letter-spacing:1px}
+.total strong{font:24px Georgia,serif;color:#e2e6ed}
+.note{font-size:11px;color:#929baa;line-height:1.7;margin-top:16px}
+.status{font-size:12px;color:#dce1ea;line-height:1.6;margin-top:14px;overflow-wrap:anywhere}
+.receipt{
+  max-width:850px;margin:55px auto;padding:30px;
+  background:linear-gradient(145deg,#1b202a,#101319);
+  border:1px solid #9ba7b955;border-radius:12px;box-shadow:0 18px 55px #0007;
+}
+.receipt-top{text-align:center;border-bottom:1px dashed #657080;padding-bottom:18px;margin-bottom:14px}
+.receipt-brand{font:11px Arial,sans-serif;letter-spacing:4px;color:#aeb8c9}
+.receipt-top h2{font:30px Georgia,serif;font-weight:400;margin:10px 0}
+.receipt-top p{font-size:11px;color:#929baa;margin:0}
+.receipt-line{
+  display:flex;justify-content:space-between;gap:16px;
+  padding:12px 2px;border-bottom:1px dashed #ffffff22;font-size:13px;color:#c3cad5;
+}
+.receipt-line strong{color:#f5f6f8;text-align:right}
+.receipt-items{padding:8px 0}
+.receipt-item{display:flex;justify-content:flex-start;gap:14px;padding:7px 2px;font-size:12px;color:#aeb8c9}
+.receipt-empty{font-size:12px;color:#7f8998;padding:10px 2px}
+.receipt-total{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  margin-top:18px;padding:18px 16px;background:#dce1ea;color:#11141a;border-radius:8px;
+}
+.receipt-total span{font-size:11px;font-weight:bold;letter-spacing:2px}
+.receipt-total strong{font:clamp(22px,4vw,30px) Georgia,serif}
+.receipt-foot{text-align:center;color:#8791a0;font-size:10px;line-height:1.7;margin:16px 0 0}
+.contact{
+  max-width:1150px;margin:0 auto 55px;padding:25px;
+  background:linear-gradient(145deg,#191d26,#11141a);
+  border:1px solid #ffffff20;border-radius:12px;text-align:center;
+}
+.contact h2{font:27px Georgia,serif;font-weight:400;margin:0 0 10px}
+.contact p{font-size:12px;color:#aeb5c2;line-height:1.8}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:17px}
+.contact-links a{
+  font-size:11px;letter-spacing:.5px;text-decoration:none;
+  border:1px solid #626d7d;border-radius:6px;padding:11px 15px;color:#e0e5ed;
+}
+.contact-links a:hover{background:#dce1ea;color:#111}
+footer{text-align:center;border-top:1px solid #ffffff18;padding:28px;color:#737d8d;font-size:10px;letter-spacing:2px}
+.note-float{
+  position:fixed;bottom:-40px;color:#cbd3df18;font:34px Georgia,serif;
+  pointer-events:none;z-index:-1;animation:floatUp 17s linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  15%{opacity:1}
+  85%{opacity:.6}
+  100%{transform:translateY(-115vh) rotate(22deg);opacity:0}
+}
+@media(max-width:900px){
+  .packages{grid-template-columns:1fr 1fr}
+  .piece-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .booking-panel{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  header{align-items:flex-start;flex-direction:column;padding:20px 5%}
+  nav{gap:13px}
+  .hero{padding:48px 5% 42px}
+  main{padding:40px 5% 55px}
+  .packages,.fields,.piece-grid{grid-template-columns:1fr}
+  .field.full,.payment-section,.addons{grid-column:auto}
+  .payment-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>ALVAN · PIANOMAN</h2>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#packages">PACKAGES</a>
+    <a href="#pieces">SPECIAL PIECES</a>
+    <a href="#reserve">RESERVATIONS</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-slideshow" id="heroSlideshow" aria-hidden="true"></div>
+  <div class="eyebrow">LIVE PIANO PERFORMANCE · BOOKINGS OPEN</div>
+  <h1>Make Your Occasion<br>Unforgettable.</h1>
+  <p>
+    Bring the elegance of live piano music to your wedding,
+    celebration, private event or special occasion.
+    Explore Alvan's performance packages, choose special
+    pieces and reserve a date.
+  </p>
+  <div class="hero-actions">
+    <a class="btn" href="#packages">EXPLORE PACKAGES</a>
+    <a class="btn secondary" href="#reserve">MAKE A RESERVATION</a>
+  </div>
+</section>
+
+<main>
+
+<section id="packages">
+  <div class="section-intro">
+    <div class="kicker">CHOOSE YOUR EXPERIENCE</div>
+    <h2>Performance Packages</h2>
+    <p>Choose the piano performance experience that suits your occasion.</p>
+  </div>
+
+  <div class="packages">
+
+    <article class="card">
+      <div class="tier">01 / BRONZE</div>
+      <h3>Bronze Package</h3>
+      <div class="price">TSh 300,000</div>
+      <img class="package-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRphAigu4EzyPMWd-gCQ-ris-TYePP3pfPbazzdYNNe-tOAejSABOzlLajD&s=10" alt="Alvan performing with the Bronze package piano">
+
+      <div class="package-subheading">PIANO TYPE</div>
+      <ul class="package-details">
+        <li>NUFEX PIANO 5130</li>
+        <li>Black or White colour choice</li>
+      </ul>
+
+      <div class="package-subheading">PERFORMANCE</div>
+      <ul class="package-details">
+        <li>Solo piano performance</li>
+        <li>Classic piano music list</li>
+        <li>2 individual special song choices from the provided list</li>
+        <li>Limited performance duration based on event special moments, such as entrance and first dance</li>
+      </ul>
+
+      <div class="package-subheading">PRICE & CHARGES</div>
+      <ul class="package-details">
+        <li>TZS 300,000</li>
+        <li>Transportation included</li>
+        <li>Instrument cost included</li>
+        <li>Performance included</li>
+      </ul>
+
+      <button class="btn" type="button" onclick="selectPackage('Bronze')">SELECT BRONZE</button>
+    </article>
+
+    <article class="card">
+      <div class="tier">02 / SILVER</div>
+      <h3>Silver Package</h3>
+      <div class="price">TSh 450,000</div>
+      <img class="package-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlc7YUA7bAYu2C6xzlX1Y-aoSumf6f_9leIg2VhAmmZo6MzzAiDmr82OL8&s=10" alt="NUFEX 5100  digital piano">
+
+      <div class="package-subheading">PIANO TYPE</div>
+      <ul class="package-details">
+        <li>NUFEX 5100 Digital Piano</li>
+        <li>Black or White colour choice</li>
+        <li>Instrument decorations with flowers and roses</li>
+      </ul>
+
+      <div class="package-subheading">PERFORMANCE</div>
+      <ul class="package-details">
+        <li>Solo piano performance</li>
+        <li>Extended classical music list</li>
+        <li>3 special song choices: 2 from the provided list and 1 independent selection</li>
+        <li>Performance content creation and video recording</li>
+        <li>Performance clips with high-quality sound</li>
+        <li>Unlimited performance duration during the whole event</li>
+        <li>Meetings and hotel dinner events may extend up to 4 hours</li>
+      </ul>
+
+      <div class="package-subheading">PRICE & CHARGES</div>
+      <ul class="package-details">
+        <li>TZS 450,000</li>
+        <li>Performance included</li>
+        <li>Instrument costs included</li>
+        <li>Transportation included</li>
+      </ul>
+
+      <p>Suitable for weddings, send-offs, engagements, hotel dinners and brunch events.</p>
+      <button class="btn" type="button" onclick="selectPackage('Silver')">SELECT SILVER</button>
+    </article>
+
+    <article class="card">
+      <div class="tier">03 / GOLD</div>
+      <h3>Gold Package</h3>
+      <div class="price">TSh 1,050,000</div>
+      <img class="package-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThtPGxQ8JRilzvcoAmuXKnOUVVEbDPYy5237kIO2-RFcqg_DQklDhbA00&s=10" alt="NUFEX 58830 Grand Digital Piano in white">
+
+      <div class="package-subheading">PIANO TYPE</div>
+      <ul class="package-details">
+        <li>NUFEX 58830 Grand Digital Piano</li>
+        <li>Individual Black or White colour choice</li>
+        <li>Highly advanced piano decorations with flowers and roses</li>
+        <li>Pre-event and post-event instrument photoshoot</li>
+      </ul>
+
+      <div class="package-subheading">PERFORMANCE INCLUSIVE</div>
+      <ul class="package-details">
+        <li>Dual piano and violin performance</li>
+        <li>Individual soloist singer for special event moments</li>
+        <li>Trio performance: Piano, Violin and Soloist Vocal Singer</li>
+        <li>Extended classical and romantic piano and violin music list</li>
+        <li>5 favourite song choices: 3 from provided lists and 2 independent choices</li>
+        <li>Solo piano and violin performances at planned event moments</li>
+        <li>High-quality performance videos included</li>
+        <li>Unlimited piano performance duration for meetings and hotel meal events, covering the whole event</li>
+      </ul>
+
+      <div class="package-subheading">PRICE & CHARGES</div>
+      <ul class="package-details">
+        <li>TZS 1,050,000</li>
+        <li>Piano performance included</li>
+        <li>Violin performance included</li>
+        <li>Soloist singer included</li>
+        <li>Transportation and instrument costs included</li>
+      </ul>
+
+      <p>Suitable for all classic events.</p>
+      <button class="btn" type="button" onclick="selectPackage('Gold')">SELECT GOLD</button>
+    </article>
+
+  </div>
+</section>
+
+<section class="contact">
+  <div class="kicker">PERSONALISE YOUR EXPERIENCE</div>
+  <h2>Additional Services</h2>
+  <p>Optional additional services available at the customer's choice.</p>
+
+  <div style="max-width:650px;margin:auto;text-align:left">
+    <label class="addon-option">
+      <span><input type="checkbox" class="addon" value="singer"> Soloist Singer</span>
+      <strong>TSh 200,000</strong>
+    </label>
+    <label class="addon-option">
+      <span><input type="checkbox" class="addon" value="violinist"> Extra Violinist</span>
+      <strong>TSh 300,000</strong>
+    </label>
+    <label class="addon-option">
+      <span><input type="checkbox" class="addon" value="pianist"> Extra Pianist</span>
+      <strong>TSh 300,000</strong>
+    </label>
+  </div>
+  <p class="note">Additional services are subject to availability and should be confirmed with Alvan.</p>
+</section>
+
+<section class="piece-section" id="pieces">
+  <div class="section-intro">
+    <div class="kicker">PERSONALISE YOUR PROGRAMME</div>
+    <h2>Special Piano Pieces</h2>
+    <p>Choose your favourite piano pieces. The number of selections depends on your package.</p>
+  </div>
+
+  <div class="piece-grid" id="specialPieces">
+    <label class="piece-option"><input type="checkbox" name="piece" value="Passacaglia — Handel"><span class="piece-name">Passacaglia — Handel</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Love Story — Indila"><span class="piece-name">Love Story — Indila</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Mariage d’Amour — Paul de Senneville"><span class="piece-name">Mariage d’Amour — Paul de Senneville</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Arcade — Duncan Laurence"><span class="piece-name">Arcade — Duncan Laurence</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="River Flows in You — Yiruma"><span class="piece-name">River Flows in You — Yiruma</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Nuvole Bianche — Ludovico Einaudi"><span class="piece-name">Nuvole Bianche — Ludovico Einaudi</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Comptine d'un autre été (Amélie) — Yann Tiersen"><span class="piece-name">Comptine d'un autre été (Amélie) — Yann Tiersen</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Canon in D — Pachelbel"><span class="piece-name">Canon in D — Pachelbel</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="My Heart Will Go On — Titanic Theme"><span class="piece-name">My Heart Will Go On — Titanic Theme</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Idea 10 — Gibran Alcocer"><span class="piece-name">Idea 10 — Gibran Alcocer</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Historia de un Amor — Giovanni"><span class="piece-name">Historia de un Amor — Giovanni</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Bella Ciao — Money Heist"><span class="piece-name">Bella Ciao — Money Heist</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Let Me Down Slowly — Alec Benjamin"><span class="piece-name">Let Me Down Slowly — Alec Benjamin</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Voilà — Barbara Pravi"><span class="piece-name">Voilà — Barbara Pravi</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Experience — Ludovico Einaudi"><span class="piece-name">Experience — Ludovico Einaudi</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Maybe — Yiruma"><span class="piece-name">Maybe — Yiruma</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Te Amo — Berlin"><span class="piece-name">Te Amo — Berlin</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Interstellar — Hans Zimmer"><span class="piece-name">Interstellar — Hans Zimmer</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Right Here Waiting"><span class="piece-name">Right Here Waiting</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="See You Again — Wiz Khalifa"><span class="piece-name">See You Again — Wiz Khalifa</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="La Donna è Mobile"><span class="piece-name">La Donna è Mobile</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Ratatouille Theme"><span class="piece-name">Ratatouille Theme</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Waltz in A Minor — Chopin"><span class="piece-name">Waltz in A Minor — Chopin</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Für Elise — Beethoven"><span class="piece-name">Für Elise — Beethoven</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Nocturne Op. 9 No. 2 — Chopin"><span class="piece-name">Nocturne Op. 9 No. 2 — Chopin</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Una Mattina — Ludovico Einaudi"><span class="piece-name">Una Mattina — Ludovico Einaudi</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Mia & Sebastian's Theme"><span class="piece-name">Mia & Sebastian's Theme</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="The Children"><span class="piece-name">The Children</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="The Blue Danube — Johann Strauss II"><span class="piece-name">The Blue Danube — Johann Strauss II</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Carmen: Habanera — Bizet"><span class="piece-name">Carmen: Habanera — Bizet</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Moonlight Sonata — Beethoven"><span class="piece-name">Moonlight Sonata — Beethoven</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Hungarian Rhapsody No. 2 — Liszt"><span class="piece-name">Hungarian Rhapsody No. 2 — Liszt</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Waltz No. 2 — Shostakovich"><span class="piece-name">Waltz No. 2 — Shostakovich</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Winter — Vivaldi"><span class="piece-name">Winter — Vivaldi</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Turkish March — Mozart"><span class="piece-name">Turkish March — Mozart</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Fantaisie-Impromptu — Chopin"><span class="piece-name">Fantaisie-Impromptu — Chopin</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Waves of the Danube — Iosif Ivanovici"><span class="piece-name">Waves of the Danube — Iosif Ivanovici</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="La Foule — Édith Piaf"><span class="piece-name">La Foule — Édith Piaf</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Grande Valse Brillante — Chopin"><span class="piece-name">Grande Valse Brillante — Chopin</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Rush E — Sheet Music Boss"><span class="piece-name">Rush E — Sheet Music Boss</span></label>
+    <label class="piece-option"><input type="checkbox" name="piece" value="Farewell Waltz"><span class="piece-name">Farewell Waltz</span></label>
+  </div>
+
+  <p class="note" style="text-align:center" id="pieceLimitText">
+    Select a package to see your special-song allowance.
+  </p>
+</section>
+
+<form class="booking-panel" id="bookingForm">
+
+  <div class="booking-form" id="reserve">
+    <h3>Reservation Details</h3>
+
+    <div class="fields">
+
+      <div class="field">
+        <label for="customerName">YOUR NAME</label>
+        <input id="customerName" name="customerName" required placeholder="Full name">
+      </div>
+
+      <div class="field">
+        <label for="phone">YOUR PHONE NUMBER</label>
+        <input id="phone" name="phone" type="tel" required placeholder="Your contact number">
+      </div>
+
+      <div class="field">
+        <label for="eventDate">EVENT DATE</label>
+        <input id="eventDate" name="eventDate" type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="eventTime">EVENT TIME</label>
+        <input id="eventTime" name="eventTime" type="time" required>
+      </div>
+
+      <div class="field">
+        <label for="venue">VENUE / LOCATION</label>
+        <input id="venue" name="venue" required placeholder="Event location">
+      </div>
+
+      <div class="field">
+        <label for="eventType">EVENT TYPE</label>
+        <select id="eventType" name="eventType" required>
+          <option value="">Choose event</option>
+          <option>Wedding</option>
+          <option>Send-off</option>
+          <option>Engagement</option>
+          <option>Birthday</option>
+          <option>Private event</option>
+          <option>Corporate event</option>
+          <option>Hotel dinner</option>
+          <option>Brunch</option>
+          <option>Concert</option>
+          <option>Graduation</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="package">PACKAGE</label>
+        <select id="package" name="package" required>
+          <option value="">Choose package</option>
+          <option value="Bronze">Bronze — TSh 300,000</option>
+          <option value="Silver">Silver — TSh 450,000</option>
+          <option value="Gold">Gold — TSh 1,050,000</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="piano">PIANO COLOUR PREFERENCE</label>
+        <select id="piano" name="piano">
+          <option>Black</option>
+          <option>White</option>
+          <option>No preference</option>
+        </select>
+      </div>
+
+      <div class="payment-section">
+        <div class="payment-heading">Payment Methods</div>
+        <p class="payment-description">
+          Select your preferred payment method. Payment arrangements
+          must be confirmed with Alvan before sending money.
+        </p>
+
+        <div class="payment-label">MOBILE MONEY · PAY ALVAN</div>
+
+        <div class="payment-grid">
+
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="M-Pesa (Vodacom)" required>
+            <span class="provider-logo logo-mpesa">M</span>
+            <span><span class="provider-name">M-PESA</span><span class="provider-subtitle">Vodacom Tanzania</span></span>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="Mixx by Yas">
+            <span class="provider-logo logo-mixx">MIXx</span>
+            <span><span class="provider-name">Mixx by Yas</span><span class="provider-subtitle">Mobile money</span></span>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="Airtel Money">
+            <span class="provider-logo logo-airtel">A</span>
+            <span><span class="provider-name">Airtel Money</span><span class="provider-subtitle">Airtel Tanzania</span></span>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="HaloPesa">
+            <span class="provider-logo logo-halo">H</span>
+            <span><span class="provider-name">HaloPesa</span><span class="provider-subtitle">Halotel</span></span>
+          </label>
+
+        </div>
+
+        <div class="payment-label">OTHER PAYMENT OPTIONS</div>
+
+        <div class="payment-grid">
+
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="Bank Transfer">
+            <span class="provider-logo logo-bank">▤</span>
+            <span><span class="provider-name">Bank Transfer</span><span class="provider-subtitle">Ask Alvan for bank details</span></span>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="Discuss payment with Alvan">
+            <span class="provider-logo logo-bank">•••</span>
+            <span><span class="provider-name">Discuss with Alvan</span><span class="provider-subtitle">Arrange payment later</span></span>
+          </label>
+
+        </div>
+
+        <div class="payment-placeholder">
+          <strong>ALVAN'S MOBILE-MONEY PAYMENT NUMBER</strong>
+          <span class="payment-number">0651 985 794</span>
+          <span id="paymentInstruction">Choose a payment provider above to see payment instructions.</span>
+
+          <p style="margin:9px 0 0;color:#929baa">
+            Recipient: Alvan. Always confirm the recipient's name before authorising payment.
+          </p>
+        </div>
+
+        <p class="payment-warning">
+        NOTE: The advance installment may be 40% of the
+          package cost or another amount agreed through negotiations.
+          Confirm the recipient and payment details before transferring.
+          Selecting a method does not automatically process payment.
+        </p>
+      </div>
+
+      <div class="field full">
+        <label for="notes">ADDITIONAL REQUESTS</label>
+        <textarea id="notes" name="notes" placeholder="Any special requests or instructions?"></textarea>
+      </div>
+
+    </div>
+
+    <button class="btn" type="submit" style="width:100%;margin-top:16px">
+      SUBMIT BOOKING REQUEST VIA WHATSAPP
+    </button>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <aside class="summary">
+    <h3>Booking Summary</h3>
+
+    <div class="summary-row"><span>Package</span><strong id="summaryPackage">Not selected</strong></div>
+    <div class="summary-row"><span>Piano Model</span><strong id="summaryModel">Not selected</strong></div>
+    <div class="summary-row"><span>Performance</span><strong id="summaryDuration">Not selected</strong></div>
+    <div class="summary-row"><span>Piano Colour</span><strong id="summaryPiano">Black</strong></div>
+    <div class="summary-row"><span>Package Price</span><strong id="packagePrice">TSh 0</strong></div>
+    <div class="summary-row"><span>Additional Services</span><strong id="addonPrice">TSh 0</strong></div>
+    <div class="summary-row"><span>Payment Method</span><strong id="summaryPayment">Not selected</strong></div>
+    <div class="summary-row"><span>Payment To</span><strong id="summaryPayTo">Not selected</strong></div>
+    <div class="summary-row"><span>Special Pieces</span><strong id="pieceCount">0 selected</strong></div>
+
+    <p class="note" id="selectedNames">No special pieces selected.</p>
+
+    <div class="total">
+      <span>ESTIMATED TOTAL</span>
+      <strong id="grandTotal">TSh 0</strong>
+    </div>
+
+    <div class="summary-row">
+      <span>Suggested 40% Advance</span>
+      <strong id="advanceAmount">TSh 0</strong>
+    </div>
+
+    <p class="note">
+      The suggested advance is part of the package cost, not an additional charge.
+    </p>
+
+    <p class="note">
+      Please book at least one week before your event.
+      Your booking is subject to Alvan's confirmation.
+    </p>
+  </aside>
+</form>
+
+<section class="receipt" id="receipt">
+  <div class="receipt-top">
+    <div class="receipt-brand">ALVAN · PIANOMAN</div>
+    <h2>Booking Receipt</h2>
+    <p>Performance Booking Summary</p>
+  </div>
+
+  <div class="receipt-line"><span>Selected Package</span><strong id="receiptPackage">Not selected</strong></div>
+  <div class="receipt-line"><span>Piano Model</span><strong id="receiptModel">Not selected</strong></div>
+  <div class="receipt-line"><span>Performance</span><strong id="receiptDuration">Not selected</strong></div>
+  <div class="receipt-line"><span>Package Price</span><strong id="receiptPackagePrice">TSh 0</strong></div>
+  <div class="receipt-line"><span>Additional Services</span><strong id="receiptAddonPrice">TSh 0</strong></div>
+  <div class="receipt-line"><span>Preferred Piano Colour</span><strong id="receiptPiano">Black</strong></div>
+  <div class="receipt-line"><span>Payment Preference</span><strong id="receiptPayment">Not selected</strong></div>
+  <div class="receipt-line"><span>Payment To</span><strong id="receiptPayTo">Not selected</strong></div>
+  <div class="receipt-line"><span>Special Pieces</span><strong id="receiptPieceCount">0 selected</strong></div>
+
+  <div class="receipt-items" id="receiptItems">
+    <div class="receipt-empty">No special pieces selected.</div>
+  </div>
+
+  <div class="receipt-total">
+    <span>TOTAL ESTIMATED COST</span>
+    <strong id="receiptTotal">TSh 0</strong>
+  </div>
+
+  <div class="receipt-line">
+    <span>Suggested 40% Advance</span>
+    <strong id="receiptAdvance">TSh 0</strong>
+  </div>
+
+  <div class="receipt-foot">
+    This is an estimated booking receipt, not proof of payment.<br>
+    Final confirmation is subject to Alvan's approval.
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="kicker">GET IN TOUCH</div>
+  <h2>Contact Alvan</h2>
+
+  <p>
+    Have a question, need more information or want to discuss
+    a special performance arrangement? Contact Alvan directly.
+  </p>
+
+  <div class="contact-links">
+    <a href="https://www.instagram.com/alvan.s.c.o.t/" target="_blank" rel="noopener">
+      INSTAGRAM · @ALVAN.S.C.O.T
+    </a>
+
+    <a href="https://wa.me/255719248394" target="_blank" rel="noopener">
+      WHATSAPP · 0719 248 394
+    </a>
+
+    <a href="tel:+255651985794">
+      CALL · 0651 985 794
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>ALVAN · PIANOMAN · PIANO BOOKINGS & RESERVATIONS</footer>
+
+<script>
+
+/* HERO SLIDESHOW */
+
+const heroImages = [
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCbn8PEtDlJe7L-ekgrYYSi8WnwNy1ptFObZEwm2mr8Q&s=10',
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTcPqq-FaOUrOALBobYYiBFr3IoP57B2yhP',
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG9qArrPa-z9GgshDF7Lqmq7bvcLHOs8db1umDsj9AYA&s=10',
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp9iWl5TZZb6lWQAOA_b7a2FoZu0FkRORgKLFCFQCpsQ&s=10',
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlMNQIwZVmf8KI1qvbVRX9KeHPm9aDTyfnVBiB3piFsQ&s=10',
+  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg_m16a9r3ljHeMA6NN8yC_3XfxmB5bob8fZJ9Wj2VMg&s'
+];
+
+const slideshow = document.getElementById('heroSlideshow');
+
+const slides = heroImages.map((src,i) => {
+  const el = document.createElement('div');
+  el.className = 'hero-slide' + (i === 0 ? ' active' : '');
+  el.style.backgroundImage = `url("${src}")`;
+  slideshow.appendChild(el);
+  return el;
+});
+
+let frame = 0;
+
+setInterval(() => {
+  slides[frame].classList.remove('active');
+  frame = (frame + 1) % slides.length;
+  slides[frame].classList.add('active');
+},4500);
+
+
+/* FLOATING MUSIC NOTES */
+
+['♫','♬','♪','𝄞'].forEach((symbol,i) => {
+  const n = document.createElement('div');
+  n.className = 'note-float';
+  n.textContent = symbol;
+  n.style.left = (12 + i * 23) + '%';
+  n.style.animationDelay = (i * 3) + 's';
+  document.body.appendChild(n);
+});
+
+
+/* PACKAGE INFORMATION */
+
+const packages = {
+  Bronze:{
+    price:300000,
+    model:'NUFEX 5130',
+    duration:'Limited event moments',
+    maxPieces:2
+  },
+
+  Silver:{
+    price:450000,
+    model:'NUFEX 5100',
+    duration:'Whole event; up to 4 hours for specified hotel/meeting events',
+    maxPieces:3
+  },
+
+  Gold:{
+    price:1050000,
+    model:'NUFEX 58830 Grand Digital Piano',
+    duration:'Whole event according to package conditions',
+    maxPieces:5
+  }
+};
+
+
+/* ADDITIONAL SERVICES */
+
+const additionalServices = {
+  singer:{name:'Soloist Singer',price:200000},
+  violinist:{name:'Extra Violinist',price:300000},
+  pianist:{name:'Extra Pianist',price:300000}
+};
+
+const PAYMENT_NUMBER = '0651 985 794';
+const pieceInputs = [...document.querySelectorAll('#specialPieces input[type="checkbox"]')];
+const addonInputs = [...document.querySelectorAll('.addon')];
+
+const money = n => 'TSh ' + Number(n).toLocaleString('en-US');
+
+function selectedPieces(){
+  return pieceInputs
+    .filter(input => input.checked)
+    .map(input => input.value);
+}
+
+function selectedAddons(){
+  return addonInputs
+    .filter(input => input.checked)
+    .map(input => additionalServices[input.value]);
+}
+
+function addonTotal(){
+  return selectedAddons().reduce((sum,item) => sum + item.price,0);
+}
+
+function selectedPayment(){
+  const selected = document.querySelector('input[name="paymentMethod"]:checked');
+  return selected ? selected.value : 'Not selected';
+}
+
+function isMobileMoney(method){
+  return ['M-Pesa (Vodacom)','Mixx by Yas','Airtel Money','HaloPesa'].includes(method);
+}
+
+function paymentDestination(method){
+  if(isMobileMoney(method)) return PAYMENT_NUMBER;
+  if(method === 'Bank Transfer') return 'Request bank details from Alvan';
+  if(method === 'Discuss payment with Alvan') return 'To be arranged with Alvan';
+  return 'Not selected';
+}
+
+
+/* PAYMENT INSTRUCTIONS */
+
+function updatePaymentInstruction(){
+
+  const method = selectedPayment();
+  const instruction = document.getElementById('paymentInstruction');
+
+  if(isMobileMoney(method)){
+    instruction.textContent =
+      method + ': Contact Alvan to confirm the payment instructions for ' +
+      PAYMENT_NUMBER + '. Confirm the recipient and provider before paying.';
+
+  }else if(method === 'Bank Transfer'){
+
+    instruction.textContent =
+      'Bank transfer: Contact Alvan to receive his bank name and account details.';
+
+  }else if(method === 'Discuss payment with Alvan'){
+
+    instruction.textContent =
+      'Contact Alvan directly to agree on a payment arrangement.';
+
+  }else{
+
+    instruction.textContent =
+      'Choose a payment method above to see your payment instructions.';
+  }
+}
+
+
+/* PACKAGE-SPECIFIC SONG LIMIT */
+
+function enforcePieceLimit(){
+
+  const pkg = document.getElementById('package').value;
+  const limit = packages[pkg]?.maxPieces || 0;
+  const chosenCount = pieceInputs.filter(x => x.checked).length;
+
+  pieceInputs.forEach(piece => {
+    piece.disabled = limit > 0 &&
+      chosenCount >= limit &&
+      !piece.checked;
+  });
+
+  const message = document.getElementById('pieceLimitText');
+
+  if(!pkg){
+    message.textContent = 'Select a package to see your special-song allowance.';
+  }else{
+    message.textContent =
+      'Your ' + pkg + ' package allows up to ' +
+      limit + ' special song choices.';
+  }
+}
+
+
+/* SELECT PACKAGE */
+
+function selectPackage(name){
+
+  document.getElementById('package').value = name;
+
+  const limit = packages[name].maxPieces;
+  const chosen = selectedPieces();
+
+  if(chosen.length > limit){
+    pieceInputs.forEach(input => {
+      input.checked = false;
+    });
+  }
+
+  updateTotal();
+
+  document.getElementById('reserve').scrollIntoView({
+    behavior:'smooth'
+  });
+}
+
+
+/* HTML ESCAPING */
+
+function escapeHTML(value){
+
+  return String(value).replace(/[&<>"']/g,char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#039;'
+  })[char]);
+}
+
+
+/* UPDATE SUMMARY AND RECEIPT */
+
+function updateTotal(){
+
+  const pkg = document.getElementById('package').value;
+  const details = packages[pkg];
+
+  const base = details ? details.price : 0;
+  const model = details ? details.model : 'Not selected';
+  const duration = details ? details.duration : 'Not selected';
+
+  const chosen = selectedPieces();
+  const addons = selectedAddons();
+  const extra = addonTotal();
+
+  const piano = document.getElementById('piano').value;
+  const payment = selectedPayment();
+  const destination = paymentDestination(payment);
+
+  const total = base + extra;
+  const advance = Math.round(total * 0.40);
+
+  const pieceLimit = details ? details.maxPieces : 0;
+
+  /* SUMMARY */
+
+  document.getElementById('summaryPackage').textContent =
+    pkg || 'Not selected';
+
+  document.getElementById('summaryModel').textContent = model;
+  document.getElementById('summaryDuration').textContent = duration;
+  document.getElementById('summaryPiano').textContent = piano;
+
+  document.getElementById('packagePrice').textContent = money(base);
+  document.getElementById('addonPrice').textContent = money(extra);
+
+  document.getElementById('summaryPayment').textContent = payment;
+  document.getElementById('summaryPayTo').textContent = destination;
+
+  document.getElementById('pieceCount').textContent =
+    chosen.length + ' / ' + (pieceLimit || '-') + ' selected';
+
+  document.getElementById('selectedNames').textContent =
+    chosen.length ? 'Selected: ' + chosen.join(', ') : 'No special pieces selected.';
+
+  document.getElementById('grandTotal').textContent = money(total);
+  document.getElementById('advanceAmount').textContent = money(advance);
+
+
+  /* RECEIPT */
+
+  document.getElementById('receiptPackage').textContent =
+    pkg || 'Not selected';
+
+  document.getElementById('receiptModel').textContent = model;
+  document.getElementById('receiptDuration').textContent = duration;
+
+  document.getElementById('receiptPackagePrice').textContent = money(base);
+  document.getElementById('receiptAddonPrice').textContent = money(extra);
+
+  document.getElementById('receiptPiano').textContent = piano;
+  document.getElementById('receiptPayment').textContent = payment;
+  document.getElementById('receiptPayTo').textContent = destination;
+
+  document.getElementById('receiptPieceCount').textContent =
+    chosen.length + ' / ' + (pieceLimit || '-') + ' selected';
+
+  document.getElementById('receiptTotal').textContent = money(total);
+  document.getElementById('receiptAdvance').textContent = money(advance);
+
+  document.getElementById('receiptItems').innerHTML =
+
+    (chosen.length || addons.length)
+
+    ? [
+        ...chosen.map(item =>
+          `<div class="receipt-item"><span>♪ ${escapeHTML(item)}</span></div>`
+        ),
+
+        ...addons.map(item =>
+          `<div class="receipt-item"><span>+ ${escapeHTML(item.name)} — ${money(item.price)}</span></div>`
+        )
+
+      ].join('')
+
+    : '<div class="receipt-empty">No special pieces or additional services selected.</div>';
+
+  updatePaymentInstruction();
+  enforcePieceLimit();
+}
+
+
+/* CHANGE LISTENERS */
+
+document.getElementById('package').addEventListener('change',function(){
+
+  const limit = packages[this.value]?.maxPieces || 0;
+
+  if(selectedPieces().length > limit){
+    pieceInputs.forEach(input => input.checked = false);
+  }
+
+  updateTotal();
+});
+
+document.getElementById('piano').addEventListener('change',updateTotal);
+
+pieceInputs.forEach(input =>
+  input.addEventListener('change',updateTotal)
+);
+
+addonInputs.forEach(input =>
+  input.addEventListener('change',updateTotal)
+);
+
+document.querySelectorAll('input[name="paymentMethod"]').forEach(input =>
+  input.addEventListener('change',updateTotal)
+);
+
+
+/* UPDATED WHATSAPP BOOKING SUBMISSION */
+
+document.getElementById('bookingForm').addEventListener('submit',function(e){
+
+  e.preventDefault();
+
+  const form = this;
+
+  if(!form.reportValidity()) return;
+
+  const pkg = document.getElementById('package').value;
+
+  if(!packages[pkg]){
+    alert('Please choose a valid package.');
+    return;
+  }
+
+  const details = packages[pkg];
+  const chosen = selectedPieces();
+  const addons = selectedAddons();
+
+  if(chosen.length > details.maxPieces){
+    alert('Your selected package allows only ' +
+      details.maxPieces + ' special songs.');
+    return;
+  }
+
+  const payment = selectedPayment();
+
+  if(payment === 'Not selected'){
+    alert('Please select your preferred payment method.');
+    return;
+  }
+
+  const customerName = document.getElementById('customerName').value.trim();
+  const customerPhone = document.getElementById('phone').value.trim();
+
+  const eventType = document.getElementById('eventType').value;
+  const eventDate = document.getElementById('eventDate').value;
+  const eventTime = document.getElementById('eventTime').value;
+  const venue = document.getElementById('venue').value.trim();
+
+  const piano = document.getElementById('piano').value;
+  const notes = document.getElementById('notes').value.trim();
+
+  const destination = paymentDestination(payment);
+
+  const extra = addonTotal();
+  const total = details.price + extra;
+  const advance = Math.round(total * 0.40);
+
+  const addonMessage = addons.length
+    ? addons.map(item => `${item.name}: ${money(item.price)}`).join('\n')
+    : 'No additional services selected.';
+
+  const pieceMessage = chosen.length
+    ? chosen.map((piece,index) => `${index + 1}. ${piece}`).join('\n')
+    : 'No special pieces selected.';
+
+  const message = [
+
+    '🎹 ALVAN | MR PIANOMAN',
+    'NEW BOOKING REQUEST',
+    '━━━━━━━━━━━━━━━━━━',
+    '',
+
+    'CUSTOMER DETAILS',
+    `Name: ${customerName}`,
+    `Phone: ${customerPhone}`,
+    '',
+
+    'EVENT DETAILS',
+    `Event: ${eventType}`,
+    `Date: ${eventDate}`,
+    `Time: ${eventTime}`,
+    `Venue: ${venue}`,
+    '',
+
+    'BOOKING PACKAGE',
+    `Package: ${pkg}`,
+    `Piano: ${details.model}`,
+    `Piano colour: ${piano}`,
+    `Performance: ${details.duration}`,
+    `Package price: ${money(details.price)}`,
+    '',
+
+    'ADDITIONAL SERVICES',
+    addonMessage,
+    '',
+
+    'SPECIAL PIANO PIECES',
+    pieceMessage,
+    `Song allowance: ${details.maxPieces}`,
+    '',
+
+    'PAYMENT DETAILS',
+    `Payment method: ${payment}`,
+    `Payment destination: ${destination}`,
+    '',
+
+    'BOOKING COST',
+    `Package: ${money(details.price)}`,
+    `Additional services: ${money(extra)}`,
+    `ESTIMATED TOTAL: ${money(total)}`,
+    `Suggested 40% advance: ${money(advance)}`,
+    '',
+
+    'ADDITIONAL REQUESTS',
+    notes || 'None',
+    '',
+
+    '━━━━━━━━━━━━━━━━━━',
+    'Please confirm availability and payment arrangements.',
+    'This is a booking request, not proof of payment.'
+
+  ].join('\n');
+
+  const whatsappURL =
+    'https://wa.me/255719248394?text=' +
+    encodeURIComponent(message);
+
+  document.getElementById('status').textContent =
+    'Opening WhatsApp with your booking details...';
+
+  /* OPEN WHATSAPP IN THE SAME TAB */
+  window.location.href = whatsappURL;
+
+});
+
+
+/* INITIAL DISPLAY */
+
+updateTotal();
+
+</script>
+
+</body>
+</html>
